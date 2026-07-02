@@ -1,0 +1,256 @@
+/* ==========================================================================
+   1. CONFIGURACIÓN GLOBAL Y CUERPO
+   ========================================================================== */
+body {
+    margin: 0;
+    padding-top: 80px;
+    background-color: #050505;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ==========================================================================
+   2. NAVEGACIÓN (HEADER)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #00d4ff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.menu { 
+    display: flex; 
+    gap: 30px; 
+    margin-left: 20px; 
+}
+
+.navbar a { 
+    color: #d1d1d1; 
+    text-decoration: none; 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    transition: 0.3s; 
+}
+
+.navbar a:hover { 
+    color: #00d4ff; 
+}
+
+.logout-btn {
+    border: 1px solid #00d4ff;
+    padding: 8px 15px;
+    border-radius: 5px;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* ==========================================================================
+   3. PRODUCTOS Y GRID (UNIFICADO)
+   ========================================================================== */
+.productos-container { 
+    padding: 50px; 
+}
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.producto-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid #333;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.producto-card:hover { 
+    border-color: #00d4ff; 
+    transform: translateY(-5px); 
+}
+
+.producto-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    background: white;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+/* ==========================================================================
+   4. BOTONES Y ACCIONES
+   ========================================================================== */
+.btn-shop {
+    background: #00d4ff;
+    color: #000;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-shop:hover { 
+    background: #fff; 
+    transform: scale(1.05); 
+}
+
+.btn-ver-detalle {
+    display: block;
+    border: 1px solid #00d4ff;
+    color: #00d4ff;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin: 10px 0;
+}
+
+/* --- BOTÓN FLOTANTE VERDE ANIMADO (REPARADO) --- */
+.boton-flotante-carrito {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #22c55e; /* Color Verde */
+    color: white !important; /* Fuerza el color blanco sobre los enlaces */
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    transition: all 0.3s ease;
+    animation: latido 2s infinite; /* Animación constante */
+}
+
+.boton-flotante-carrito:hover {
+    background-color: #16a34a; /* Verde más oscuro al pasar el mouse */
+    transform: scale(1.1);
+    animation: none; /* Detiene el latido al pasar el mouse para estabilidad */
+}
+
+/* Animación de latido */
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   5. ELEMENTOS VARIOS Y OTROS EFECTOS
+   ========================================================================== */
+.precio {
+    display: block;
+    color: #00d4ff;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.btn-qty {
+    padding: 5px 12px;
+    background: #333;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn-qty:hover { 
+    background: #555; 
+}
+
+.contenedor-brillante {
+    background: rgba(10, 20, 30, 0.8);
+    border: 2px solid #00d4ff;
+    padding: 50px;
+    margin: 50px auto;
+    max-width: 600px;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 15px #00d4ff, inset 0 0 10px #00d4ff;
+    transition: 0.3s;
+}
+
+.contenedor-brillante:hover {
+    box-shadow: 0 0 30px #00d4ff, inset 0 0 20px #00d4ff;
+}
+
+.animacion-flotante {
+    animation: flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0px); }
+}
+
+.titulo-animado {
+    animation: moverLados 3s ease-in-out infinite alternate !important;
+    position: relative;
+}
+
+@keyframes moverLados {
+    0% { transform: translateX(-40px); }
+    100% { transform: translateX(40px); }
+}
+
+
+/* Contenedor del título con fondo azul y brillo */
+.contenedor-titulo-brillante {
+    background: linear-gradient(135deg, #051329, #0a2246); /* Fondo azul oscuro profundo */
+    border: 2px solid #00d4ff; /* Borde celeste brillante */
+    border-radius: 15px;
+    padding: 20px 40px;
+    margin-bottom: 40px;
+    text-align: center;
+    
+    /* Sombra de neón azul brillante (Glow effect) */
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.4), inset 0 0 15px rgba(0, 212, 255, 0.2);
+    
+    /* Aplicamos la animación a todo el contenedor */
+    animation: deslizarAbajo 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    opacity: 0;
+}
+
+/* Estilo para el h1 dentro del contenedor */
+.contenedor-titulo-brillante h1 {
+    color: #ffffff;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.6); /* Brillo en las letras */
+}
+
+/* Animación de arriba hacia abajo */
+@keyframes deslizarAbajo {
+    0% {
+        transform: translateY(-60px); /* Inicia más arriba */
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0); /* Posición final */
+        opacity: 1;
+    }
+}
